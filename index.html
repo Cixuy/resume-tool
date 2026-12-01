@@ -206,7 +206,10 @@
 
   /* ---------- 面经页 ---------- */
   .brand span { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  body[data-view="mj"] .actions { display: none; }
+  /* actions 不再随视图隐藏：原先面经/复盘页把整块 .actions 藏掉，
+     「导出 PDF / 导出 Word」在这两个视图里点不到；且此时打印出来的是空白简历页 */
+  body[data-view="mj"] .actions .btn-iv,
+  body[data-view="rv"] .actions .btn-iv { display: none; }
 
 
   .mj-list { display: flex; flex-direction: column; gap: 8px; max-height: 420px; overflow: auto; }
@@ -253,7 +256,6 @@
 
   /* 复盘页 */
   body[data-view="rv"] .layout { display: none; }
-  body[data-view="rv"] .actions { display: none; }
 
 
   .rv-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow: auto; }
@@ -2298,8 +2300,14 @@ document.getElementById("btnReset").onclick = (e) => {
 
 document.getElementById("btnWord").onclick = exportWord;
 document.getElementById("btnPdf").onclick = () => {
+  // 在面经/复盘页点导出时，body 上的 data-view 会把 .layout 藏掉，打印出来是空白页。
+  // 打印前先切回简历视图，对话框关闭（print 返回）后再回到用户原来那页。
+  const backTo = document.body.dataset.view || "resume";
+  if (backTo !== "resume") document.body.dataset.view = "resume";
   document.getElementById("statusText").textContent = "在打印窗口里选择「另存为 PDF」";
+  // window.print() 在对话框关闭后才返回，返回即恢复原视图
   window.print();
+  if (backTo !== "resume") document.body.dataset.view = backTo;
 };
 
 /* ------------------------------------------------------------------
