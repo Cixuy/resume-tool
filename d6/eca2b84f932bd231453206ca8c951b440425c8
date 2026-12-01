@@ -1,0 +1,19 @@
+index.html
+  s_a4e662e145bff7::t_bf1abe21b94bb6 209-212,2303-2306,2308,2310
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.11",
+  "base_commit_sha": "d6eca2b84f932bd231453206ca8c951b440425c8",
+  "prompts": {},
+  "sessions": {
+    "s_a4e662e145bff7": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "523bf249-fea0-4991-88f0-823555362842",
+        "model": "deepseek-flash"
+      },
+      "human_author": "cyq_0101 <caoyuqi2@huawei.com>"
+    }
+  }
+}
