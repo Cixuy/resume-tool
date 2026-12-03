@@ -1,0 +1,19 @@
+index.html
+  s_1984d4f6770113::t_d522fb42ed6cde 775,938-939,946
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "5.30.12",
+  "base_commit_sha": "098a40042220dff844c27d7b4d8bf0c7ac175c9a",
+  "prompts": {},
+  "sessions": {
+    "s_1984d4f6770113": {
+      "agent_id": {
+        "tool": "workbuddy",
+        "id": "d3e08500-f1ee-448c-86a5-11d0eb24fa6d",
+        "model": "deepseek-flash"
+      },
+      "human_author": "Cixuy <2515889741@qq.com>"
+    }
+  }
+}
